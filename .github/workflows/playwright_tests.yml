@@ -66,6 +66,13 @@ jobs:
           # Final verification
           curl -f http://localhost:8080/ || exit 1
 
+
+      # Step: Install system dependencies for Playwright browsers
+      - name: Install dependencies for Playwright browsers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgdk-pixbuf2.0-0 libgtk-3-0 libx11-xcb1 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2 libpangocairo-1.0-0 libatspi2.0-0 libxshmfence1 libx264-dev libgles2-mesa libegl1-mesa
+      
       # Step: Install Playwright Browsers
       - name: Install Playwright Browsers
         run: |
